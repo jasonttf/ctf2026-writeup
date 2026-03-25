@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8080"
+    restart: unless-stopped
+    networks:
+      - internal
+    depends_on:
+      - bot
+  bot:
+    build: ./bot/
+    restart: always
+    environment:
+      APPNAME: Parse and Parse
+      APPURL: http://web:8080
+      APPURLREGEX: ^http://web:8080/.*$
+      APPLIMIT: 2
+      APPLIMITTIME: 60000
+      USE_PROXY: 1
+    networks:
+      - internal
+
+networks:
+  internal:

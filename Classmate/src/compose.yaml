@@ -1,0 +1,15 @@
+services:
+  classmate:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - FLAG=PUCTF26{fake_flag}
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,size=64m
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL

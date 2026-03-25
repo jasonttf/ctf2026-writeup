@@ -1,0 +1,16 @@
+{
+  "name": "bot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "dimas maulana",
+  "license": "MIT",
+  "description": "CTF XSS Bot for XSS CTF challenge",
+  "repository": "https://github.com/dimasma0305/CTF-XSS-BOT",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "ejs": "^4.0.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.2.1",
+    "playwright": "^1.58.2"
+  }
+}
